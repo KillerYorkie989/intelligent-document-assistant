@@ -1,5 +1,8 @@
 # Intelligent Document Assistant
 
+> ### [Try the Live Demo](https://keith-intelligent-document-assistant.streamlit.app/)
+> The public demo runs in mock mode: document retrieval is lexical and answers are extractive quotes from the retrieved passages. It needs no API credentials. Use only synthetic or public documents.
+
 A document question-answering workspace built with Streamlit. Upload PDF, DOCX or TXT files, ask questions, and get grounded answers with the exact passages they came from.
 
 It works fully offline by default. No credentials, network access or model downloads are needed. OpenAI answers and local semantic embeddings are optional.
@@ -104,7 +107,7 @@ uv sync --group dev
 uv run streamlit run streamlit_app.py
 ```
 
-Open the URL Streamlit prints. Click **Load samples**, then use a suggested question.
+Open the URL Streamlit prints (typically `http://localhost:8501`). Click **Load samples**, then use a suggested question.
 
 Run the offline demonstrations, which also verify that every citation resolves to a retrieved passage:
 
