@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Secrets and local environment. The app never reads .env files; keep real values out of git.
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Runtime data. Uploaded documents are never written to disk by the app.
+uploads/
+
+# OS and editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, format, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install locked dependencies
+        run: uv sync --locked --group dev
+
+      - name: Ruff format check
+        run: uv run ruff format --check .
+
+      - name: Ruff lint
+        run: uv run ruff check .
+
+      - name: Pytest
+        run: uv run pytest
+
+      - name: Offline demonstrations
+        run: uv run intelligent-document-assistant demo
+
+  docker-smoke:
+    name: Docker smoke test
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build image
+        run: docker build -t ida-smoke:ci .
+
+      - name: Start container in mock mode
+        run: docker run -d --name ida-smoke -p 8501:8501 ida-smoke:ci
+
+      - name: Wait for health endpoint
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8501/_stcore/health; then
+              echo "Healthy after ${attempt} attempt(s)"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs ida-smoke
+          exit 1
+
+      - name: Confirm non-root execution
+        run: |
+          user=$(docker exec ida-smoke id -u)
+          echo "Container UID: ${user}"
+          test "${user}" != "0"
+
+      - name: Remove container
+        if: always()
+        run: docker rm -f ida-smoke || true

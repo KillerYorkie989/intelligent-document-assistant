@@ -1,0 +1,10 @@
+[server]
+# Matches IngestionLimits.max_file_bytes (5 MB). Larger uploads are refused by Streamlit first.
+maxUploadSize = 5
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"

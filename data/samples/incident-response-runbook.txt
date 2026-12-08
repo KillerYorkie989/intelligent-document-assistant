@@ -1,0 +1,19 @@
+SYNTHETIC DOCUMENT - Lumen Harbor Media Group is fictional. Demonstration data only.
+
+Incident Response Runbook (Synthetic, Version 2.4)
+
+Severity levels
+Severity 1 incidents involve confirmed customer data exposure or a customer-facing outage longer than 30 minutes, and must be acknowledged within 15 minutes of detection.
+Severity 2: partial degradation or a contained security event. Acknowledge within 60 minutes.
+Severity 3: minor issue with no customer impact. Acknowledge within 1 business day.
+
+Roles
+The incident commander sends a status update every 60 minutes for each Severity 1 incident until it is resolved.
+
+Notifications
+Customer notification is required within 72 hours of confirming personal data exposure.
+If a client media delivery package is exposed, notify the Media Operations lead within 1 hour.
+
+Evidence and review
+Incident logs are preserved for 365 days.
+A post-incident review is completed within 5 business days of closure. Severity 1 reviews are presented to the executive team within 10 business days.
