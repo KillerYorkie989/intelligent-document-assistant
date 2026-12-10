@@ -1,7 +1,7 @@
 # Intelligent Document Assistant
 
 > ### [Try the Live Demo](https://keith-intelligent-document-assistant.streamlit.app/)
-> The public demo runs in mock mode: document retrieval is lexical and answers are extractive quotes from the retrieved passages. It needs no API credentials. Use only synthetic or public documents.
+> The public demo runs in mock mode. It is an independent, AI-assisted portfolio project, not a production enterprise deployment. Document retrieval is lexical and answers are extractive quotes from the retrieved passages. It needs no API credentials. Use only synthetic or public documents.
 
 A document question-answering workspace built with Streamlit. Upload PDF, DOCX or TXT files, ask questions, and get grounded answers with the exact passages they came from.
 
